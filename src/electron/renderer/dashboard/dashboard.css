@@ -84,6 +84,9 @@ body.desktop-mode .dash-header { -webkit-app-region: no-drag; }
 }
 
 .dash-brand-mark {
+  display: grid;
+  place-items: center;
+  font: 800 15px/1 system-ui, sans-serif;
   width: 14px;
   height: 14px;
   flex: none;
@@ -3308,3 +3311,9 @@ body.flat .dash-drawer {
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
+
+.conversation-entry { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.conversation-entry div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.conversation-entry strong { overflow-wrap: anywhere; }
+.conversation-entry span { font-variant-numeric: tabular-nums; }
+.conversation-entry p { margin: 5px 0 0; opacity: .8; line-height: 1.5; }

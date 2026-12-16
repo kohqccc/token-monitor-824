@@ -1,3 +1,15 @@
+# token检测 · 8/24
+
+基于 [Javis603/token-monitor](https://github.com/Javis603/token-monitor) 的中文定制版，保留原项目的 MIT 许可。
+
+- 单击屏幕侧栏打开总览，悬停查看用量。
+- 在「归因分析 → 对话」按用量查看前五个对话、占比和节省词元的提示词。提示词根据标题和用量指标在本地匹配。
+- 使用蛇形 8/24 应用图标和 K 标志。
+
+当前提供定制版源码。下方原项目的安装包链接指向上游版本。
+
+---
+
 <p align="right">
    <strong>EN</strong> | <a href="./README.zh-CN.md">简</a> | <a href="./README.zh-TW.md">繁</a> | <a href="./README.ko.md">KO</a> | <a href="./README.ja.md">JA</a> | <a href="./README.pt-BR.md">PT</a>
 </p>

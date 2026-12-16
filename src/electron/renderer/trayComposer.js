@@ -1387,7 +1387,7 @@
           content.append(image(preview.src, 'tray-composer-preview-image'));
         } else {
           content.classList.add('is-text');
-          content.textContent = preview.text || 'Σ';
+          content.textContent = preview.text || 'K';
         }
         items.append(content);
       } else if (!current.items.length) {

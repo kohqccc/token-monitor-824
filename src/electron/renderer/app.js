@@ -11169,11 +11169,11 @@ function renderFloatingBubbleContent() {
     }
     floatingBubbleRenderedBitmapHeight = null;
     el.classList.remove('bars');
-    el.textContent = (state.stats && window.TokenMonitorTrayText.formatTrayText(state.stats, mode, currentCurrency(), compactTokenDisplayOptions())) || 'Σ';
+    el.textContent = (state.stats && window.TokenMonitorTrayText.formatTrayText(state.stats, mode, currentCurrency(), compactTokenDisplayOptions())) || 'K';
   } else if (mode === 'icon') {
     floatingBubbleRenderedBitmapHeight = null;
     el.classList.remove('bars');
-    el.textContent = 'Σ';
+    el.textContent = 'K';
   } else {
     floatingBubbleRenderedBitmapHeight = null;
     el.classList.remove('bars');
@@ -19132,7 +19132,7 @@ function drawTrayFallbackMark(ctx, value, x, y, size, color) {
   ctx.font = `600 ${Math.round(size * 0.46)}px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(value === 'app' ? 'Σ' : String(value || '?').slice(0, 1).toUpperCase(), x + size / 2, y + size / 2 + 1);
+  ctx.fillText(value === 'app' ? 'K' : String(value || '?').slice(0, 1).toUpperCase(), x + size / 2, y + size / 2 + 1);
   ctx.restore();
 }
 
@@ -19775,7 +19775,7 @@ function trayComposerPreview(surface) {
       })
     };
   }
-  if (mode === 'icon') return { text: 'Σ' };
+  if (mode === 'icon') return { text: 'K' };
   return {
     text: window.TokenMonitorTrayText.formatTrayText(
       stats,

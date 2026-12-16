@@ -70,6 +70,7 @@
       "category": "public.app-category.developer-tools",
       "icon": "assets/icon.png",
       "extendInfo": {
+        "CFBundleDisplayName": "token检测",
         "LSUIElement": true
       }
     },

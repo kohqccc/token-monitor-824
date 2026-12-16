@@ -145,7 +145,7 @@
         node.querySelector('.edge-dock-mark').replaceWith(markNode(item.provider));
         return node;
       }
-      return ['app', '?'].includes(item.provider) ? el('span', 'notch-app-mark', item.provider === 'app' ? 'Σ' : '?') : markNode(item.provider);
+      return ['app', '?'].includes(item.provider) ? el('span', 'notch-app-mark', item.provider === 'app' ? 'K' : '?') : markNode(item.provider);
     }
 
     function positionNotchSummary(head, payload) {

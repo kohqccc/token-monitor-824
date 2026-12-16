@@ -1079,9 +1079,64 @@ function breakdownSessionMeta(row) {
   });
 }
 
+
+function renderConversationBreakdown(container, overview) {
+  const rows = (overview?.sessions || []).filter(row => row.totalTokens > 0)
+    .sort((a, b) => b.totalTokens - a.totalTokens);
+  const total = rows.reduce((sum, row) => sum + row.totalTokens, 0);
+  const top = rows.slice(0, 5);
+  const share = count => Math.round(count / total * 100);
+  const summary = rows.length
+    ? `共 ${rows.length} 个有用量的对话，前 ${top.length} 个占已记录对话用量的 ${share(top.reduce((sum, row) => sum + row.totalTokens, 0))}%`
+    : '当前范围内暂无可分析的对话用量';
+  if (els.breakdownSummary) els.breakdownSummary.textContent = summary;
+  const html = top.map((row, index) => {
+    let advice = '下一轮先固定交付物和回答长度。';
+    let prompt = '沿用上轮已确认的要求。先给可直接使用的结果；只在缺少关键信息时问我一个问题。';
+    const title = row.titled === false ? '' : String(row.title || '');
+    if (row.context?.percentUsed >= 70) {
+      advice = `上下文已用 ${Math.round(row.context.percentUsed)}%，适合在切换任务前保存交接摘要。`;
+      prompt = '请用 200 字以内整理目标、已确认的决定、关键文件和下一步。我会把摘要带到新对话；省略已经排除的尝试。';
+    } else if (row.backgroundReview || /审查|审阅|评审|review/i.test(title)) {
+      advice = '代码审查可聚焦本次差异，压缩重复的代码引用。';
+      prompt = '审查本次改动，按严重程度列出会影响行为的问题。每项给出文件位置、触发条件和修复方向；没有发现就用一句话说明。';
+    } else if (/寻找|查找|推荐|对比|选型/.test(title)) {
+      advice = '工具选型先筛到三个候选，再深入最合适的一个。';
+      prompt = '沿用我的筛选条件，只选最匹配的 3 个。每个用一行写名称、匹配理由和链接，最后推荐一个，等我选定再展开。';
+    } else if (/定位|自媒体|运营|策划/.test(title)) {
+      advice = '先验证一个内容方向，可以省去整批方案的反复改写。';
+      prompt = '根据已知受众，先给一个定位、一条理由和一个可测试的选题。我确认方向后，再写完整内容。';
+    } else if (/了解|能力|解释|原理/.test(title)) {
+      advice = '了解项目能力时，先限定问题和证据范围。';
+      prompt = '围绕我问的能力，先列 3 条结论，每条附一个文档或文件位置。证据不足的地方标为待确认，暂缓逐文件讲解。';
+    } else if (/制作|开发|实现|搭建|修复|安装/.test(title)) {
+      advice = '实现类任务可以控制读取范围和交付说明的长度。';
+      prompt = '完成当前功能并验证。先定位入口和直接相关文件，遇到依赖再扩大范围。完成后只列改动位置、验证结果和遗留问题。';
+    } else if (row.subagentCount > 0 || row.subagentGroup) {
+      advice = '分工时限定每个子任务的范围，减少重复读取。';
+      prompt = '按互不重叠的文件范围分工。各任务只回传结论、文件位置和阻塞点，最后合并为一份摘要。';
+    } else if (['high', 'xhigh'].includes(row.reasoningEffort)) {
+      advice = '这次使用了较高推理强度，可以先限定最终输出的篇幅。';
+      prompt = '核对关键假设后，给出一个可执行方案、一个主要风险和验证方法，总结控制在 150 字以内。';
+    }
+    return `<article class="conversation-entry"><div><strong>${index + 1}. ${escapeHtml(row.title || '未命名对话')}</strong><span>${escapeHtml(formatCompact(row.totalTokens))} 词元 · ${share(row.totalTokens)}%</span></div><p>${escapeHtml(advice)}</p><p><strong>可用提示词</strong>　${escapeHtml(prompt)}</p></article>`;
+  }).join('');
+  patchDashboardMarkup(container, html + (overview?.sessionsIncomplete ? '<p>部分会话明细尚未载入，排名仅含已有记录。</p>' : ''));
+}
+
 function renderBreakdown(overview) {
   const elsBreakdown = els.breakdown || document.getElementById('dashBreakdown');
   if (!elsBreakdown) return;
+  if (state.breakdownMode === 'conversation') {
+    lastBreakdownStructureSig = '';
+    if (elsBreakdown.dataset.activeView !== 'conversation') {
+      renderedMarkup.delete(elsBreakdown);
+      elsBreakdown.dataset.activeView = 'conversation';
+    }
+    renderConversationBreakdown(elsBreakdown, overview);
+    return;
+  }
+  delete elsBreakdown.dataset.activeView;
   const tools = overview?.tools || [];
   const models = overview?.models || [];
   const groups = [];

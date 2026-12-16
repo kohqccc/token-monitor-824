@@ -6448,6 +6448,7 @@ function scheduleSessionExpiry() {
 function ensureEdgeDockController() {
   if (edgeDockController) return edgeDockController;
   edgeDockController = createEdgeDockController({
+    onOpenDashboard: createDashboardWindow,
     windowsBackdrop: process.platform === 'win32'
       ? createWindowsDockBackdrop({ app, screen, logger: (message) => console.log(message) }) : null,
     BrowserWindow,

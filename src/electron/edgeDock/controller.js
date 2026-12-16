@@ -1551,19 +1551,7 @@ function createEdgeDockController(deps) {
         applyEffects(intent.reveal(), { hapticReveal: !alwaysVisible() });
         return;
       }
-      if (surface !== 'rail') return;
-      const raw = payload?.cellIndex;
-      // A click on the rail's padding carries no cell; Number(null) would be 0.
-      const index = raw === null || raw === undefined ? NaN : Number(raw);
-      if (!Number.isInteger(index) || index < 0 || index >= cells.length) return;
-      if (cells[index]?.kind === 'stat' && cells[index]?.metric === 'liveRate') {
-        try { onToggleRateMode?.(); } catch (error) { logger(`[edge-dock] rate mode toggle failed: ${error.message}`); }
-        return;
-      }
-      if (bubbleCell !== index) {
-        intent.focusCell(index);
-        showBubble(index);
-      }
+      if (surface === 'rail') deps.onOpenDashboard();
     });
     ipcMain.on('edgeDock:pointer', (event) => {
       const surface = surfaceFor(event.sender);
